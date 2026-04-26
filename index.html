@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo List App</title>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Sidebar: Projects -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1>📋 Projects</h1>
+                <button class="btn btn-primary btn-sm" id="addProjectBtn">+ New Project</button>
+            </div>
+            <ul class="projects-list" id="projectsList"></ul>
+        </aside>
+
+        <!-- Main Content: Todos -->
+        <main class="main-content">
+            <div class="header">
+                <h2 id="currentProjectName">Select a Project</h2>
+                <button class="btn btn-success" id="addTodoBtn" style="display: none;">+ Add Todo</button>
+            </div>
+
+            <!-- Todos List -->
+            <div class="todos-container">
+                <ul class="todos-list" id="todosList">
+                    <li class="empty-state">Select a project to get started</li>
+                </ul>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal: Add/Edit Todo -->
+    <div class="modal" id="todoModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Add Todo</h3>
+                <button class="close-btn" id="closeModalBtn">&times;</button>
+            </div>
+            <form id="todoForm">
+                <div class="form-group">
+                    <label for="todoTitle">Title *</label>
+                    <input type="text" id="todoTitle" required placeholder="Enter todo title">
+                </div>
+
+                <div class="form-group">
+                    <label for="todoDescription">Description</label>
+                    <textarea id="todoDescription" placeholder="Enter description" rows="3"></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="todoDueDate">Due Date</label>
+                        <input type="date" id="todoDueDate">
+                    </div>
+                    <div class="form-group">
+                        <label for="todoPriority">Priority</label>
+                        <select id="todoPriority">
+                            <option value="low">Low</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="todoNotes">Notes</label>
+                    <textarea id="todoNotes" placeholder="Additional notes" rows="2"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Checklist</label>
+                    <div id="checklistItems"></div>
+                    <button type="button" class="btn btn-sm btn-secondary" id="addChecklistBtn">+ Add Checklist
+                        Item</button>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save Todo</button>
+                    <button type="button" class="btn btn-secondary" id="cancelTodoBtn">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Add/Edit Project -->
+    <div class="modal" id="projectModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="projectModalTitle">Add Project</h3>
+                <button class="close-btn" id="closeProjectModalBtn">&times;</button>
+            </div>
+            <form id="projectForm">
+                <div class="form-group">
+                    <label for="projectName">Project Name *</label>
+                    <input type="text" id="projectName" required placeholder="Enter project name">
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save Project</button>
+                    <button type="button" class="btn btn-secondary" id="cancelProjectBtn">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Todo Details Modal -->
+    <div class="modal" id="detailsModal">
+        <div class="modal-content modal-lg">
+            <div class="modal-header">
+                <h3>Todo Details</h3>
+                <button class="close-btn" id="closeDetailsModalBtn">&times;</button>
+            </div>
+            <div id="detailsContent"></div>
+        </div>
+    </div>
+
+    <script defer src="bundle.js"></script>
+</body>
+
+</html>
